@@ -3994,7 +3994,8 @@
 @font-face{font-family:"Source Sans Pro";font-weight:600;src:url(/forty/source-600.woff2) format("woff2");font-display:swap}
 html{scroll-padding-top:3.2rem}
 body,button{font-family:"Source Sans Pro","PingFang SC","Microsoft YaHei",sans-serif}
-body{font-size:clamp(16px,1.29vw,19px);-webkit-font-smoothing:antialiased}
+body{-webkit-font-smoothing:antialiased}
+body:not(.home){font-size:clamp(16px,1.29vw,19px)}
 body:lang(zh){font-weight:400}
 h1,h2,h3,p{overflow-wrap:anywhere}
 a:focus-visible,button:focus-visible{outline:2px solid #9bf1ff;outline-offset:3px}
@@ -4007,17 +4008,14 @@ a:focus-visible,button:focus-visible{outline:2px solid #9bf1ff;outline-offset:3p
 #menu .inner{max-height:100%;overscroll-behavior:contain}
 body.is-menu-visible{overflow:hidden}
 #menu:target,#menu:target .inner{opacity:1;visibility:visible;pointer-events:auto;transform:none}
-#banner.major{height:69vh;min-height:25em;max-height:43em;background-position:center 38%}
 #banner h1:lang(zh){font-size:2.6em;letter-spacing:.035em}
 #banner .content p:lang(zh),.tiles header p:lang(zh){font-size:.82em;letter-spacing:.13em}
-.tiles article{height:37vh;min-height:17em;max-height:27em}
 .tiles .tile-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .tiles article:focus-within:before{opacity:0}
 .tiles article .link.primary{border:0;outline-offset:-4px}
 .tiles article:last-child:nth-child(odd){width:100%}
-.home #two .inner{padding-block:3em 1.5em}
 .home #two p{max-width:48em}
-#banner.archive{background-image:url(/media/mirror05.webp);background-attachment:scroll;background-position:50% 46%;height:auto;min-height:0;max-height:none;margin:0;top:0;padding:2.8em 0 2.4em}
+#banner.archive{background-image:url(/media/mirror05.webp);height:auto;min-height:0;max-height:none;padding:6.05em 0 2.4em}
 #banner.archive h1{font-size:2.25em}
 #banner.archive .content{margin:0}
 .filters{display:flex;flex-wrap:wrap;gap:.3em 1.8em}
@@ -4066,24 +4064,24 @@ body.is-menu-visible{overflow:hidden}
 .book object{width:100%;height:65svh}
 #wrapper>#footer>.inner{padding:2.6em 0}
 #footer .copyright{color:#bbc0d9;margin-bottom:0}
-#footer .icons{margin-bottom:1em}
-#footer .icons{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.25em}
+#footer .icons{margin-bottom:1em;display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.25em}
 #footer .icons li{padding:0}
 #footer .icons a{display:inline-flex;align-items:center;gap:.65em}
 #footer .fa-envelope span{font-size:.9em;letter-spacing:.01em;user-select:all}
 #footer .fa-envelope:hover span{text-decoration:underline;text-underline-offset:.25em}
+#email-options:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.25em;margin:-.4em 0 1.4em;font-size:.92em}
+#email-options span{user-select:all;overflow-wrap:anywhere}
+#email-options button{font:inherit;letter-spacing:inherit;text-transform:none;height:auto;line-height:1.6;box-shadow:none;border-bottom:1px dotted;padding:0;white-space:normal}
 @media(max-width:980px){
   .spotlights>section{display:flex}
   .spotlights>section>.image{width:39%;min-height:14em}
   .spotlights>section>.content{width:61%;padding:1.65em 2em}
 }
 @media(max-width:736px){
-  #banner.major{height:auto;min-height:24em;padding:6.4em 0 3.5em}
   #banner.major h1,#banner.major h1:lang(zh){font-size:2em}
-  #banner.archive{padding:2em 0}
+  #banner.archive{padding:4.75em 0 2em}
   #banner.archive h1,.story h1{font-size:1.8em}
   #banner.archive .content>*{margin-bottom:0}
-  .tiles article{height:14em;min-height:0}
   #header nav a[href="#menu"]{margin-left:.2em}
   .filters{column-gap:1.15em}
   .filters a{letter-spacing:0;font-size:.88em}
