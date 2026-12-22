@@ -4001,6 +4001,7 @@ a:focus-visible,button:focus-visible{outline:2px solid #9bf1ff;outline-offset:3p
 #header nav a.lang{letter-spacing:.08em;font-weight:300;opacity:.76}
 #header nav a.lang[aria-current],#header nav a.lang:hover{opacity:1;font-weight:600}
 #header .logo,#header nav a{white-space:nowrap}
+#header .logo span,#banner.major>.inner .content p{text-transform:none;letter-spacing:.12em}
 #header nav a[href="#menu"]{margin-left:.8em}
 #header .logo strong:lang(zh){letter-spacing:.19em}
 #menu .inner{max-height:100%;overscroll-behavior:contain}
