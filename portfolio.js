@@ -138,7 +138,7 @@ if(emailPanel){
       if(!ordinary(e))return
       clearTimeout(timer)
       copy.textContent=label
-      const list=link.closest('ul')
+      const list=link.closest('.profile-actions,ul')
       list.after(emailPanel)
       address.hidden=list.classList.contains('icons')
       emailPanel.hidden=false

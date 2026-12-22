@@ -4045,6 +4045,20 @@ body.is-menu-visible{overflow:hidden}
 .story .cover,.story figure img,.about-still{display:block;max-width:100%;max-height:72svh;margin:auto;object-fit:contain}
 .story .cover{margin-block:1.6em}
 .about-still{width:100%;max-height:24em;object-fit:cover}
+.profile-actions{display:flex;align-items:center;flex-wrap:wrap;gap:1em;margin-bottom:2em}
+.resume{margin:0 0 1.7em}
+.resume summary{cursor:pointer;width:fit-content;max-width:100%;transition:color .2s ease}
+.resume summary:hover,.resume summary:focus-visible{color:#9bf1ff}
+.resume object{display:block;width:100%;height:75vh;height:75svh;margin-top:1em;border:0}
+.resume-pages{display:none}
+.resume-pages img{display:block;width:100%;margin:1em 0}
+.resume[open]~.about-still{display:none}
+@media(max-width:736px),(pointer:coarse){
+  .resume.has-pages object{display:none}
+  .resume-pages{display:block}
+}
+.resume .pdf-links{font-size:.9em;margin-top:.75em}
+@media(max-width:480px){.profile-actions .button{max-width:100%;font-size:.72em;letter-spacing:.11em}}
 .story figcaption,.watch{font-size:.84em;color:#cfd2e6}
 .story .paired h2{font-size:1.05em}
 .story .screen{width:100%;max-width:100%;position:relative;aspect-ratio:16/9;background:#0d1020}
