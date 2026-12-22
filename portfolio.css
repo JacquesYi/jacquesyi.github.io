@@ -3995,7 +3995,8 @@
 html{scroll-padding-top:3.2rem}
 body,button{font-family:"Source Sans Pro","PingFang SC","Microsoft YaHei",sans-serif}
 body{-webkit-font-smoothing:antialiased}
-body:not(.home){font-size:clamp(16px,1.29vw,19px)}
+/* Keep the Forty header and its top offset at the same size on every route. */
+#main.alt,.list .spotlights,.list #banner>.inner,body:not(.home) #footer{font-size:clamp(16px,1.29vw,19px)}
 body:lang(zh){font-weight:400}
 h1,h2,h3,p{overflow-wrap:anywhere}
 a:focus-visible,button:focus-visible{outline:2px solid #9bf1ff;outline-offset:3px}
@@ -4112,7 +4113,20 @@ body.is-menu-visible{overflow:hidden}
   .home #two ul.actions li,.about ul.actions li{padding:0}
 }
 @media(hover:none){.tiles article:before{opacity:.56}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Keep deliberate clicks visible, including when the OS reduces ambient motion. */
+@media(prefers-reduced-motion:reduce){
+  #header.reveal{animation:none}
+  #banner{background-attachment:scroll}
+  #menu .inner,.tiles article.is-transitioning{transform:none}
+  body.is-menu-visible #wrapper,.tiles article.is-transitioning{filter:none}
+}
+#header:not(.alt){transition:background-color .25s ease,box-shadow .25s ease}
+#header.alt{transition:background-color .25s ease,box-shadow .25s ease,opacity 2.5s ease .75s}
+.button:active,button:active{transition-duration:.04s}
+a.is-following{color:#53e3fb!important}
+.button.is-following{background-color:rgba(155,241,255,.1);box-shadow:inset 0 0 0 2px #53e3fb}
+@keyframes reveal-content{from{opacity:0}to{opacity:1}}
+#email-options:not([hidden]),.resume[open]>:not(summary){animation:reveal-content .25s ease-out}
 header.major{max-width:100%}
 header.major>:first-child{max-width:100%;text-wrap:balance}
 .spotlights>section>.content>.inner,.tiles article>header{min-width:0}
