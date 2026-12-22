@@ -1,17 +1,65 @@
-const $=s=>document.querySelector(s)
-const pad=n=>String(n).padStart(2,'0')
-const menu=$('.menu'), nav=$('#nav')
-function setMenu(open) {
-  menu.setAttribute('aria-expanded',String(open))
-  nav.classList.toggle('open',open)
+const menu=document.querySelector('#menu')
+const openMenu=document.querySelector('[href="#menu"]')
+const wrapper=document.querySelector('#wrapper')
+function toggleMenu(open){
+  document.body.classList.toggle('is-menu-visible',open)
+  openMenu.setAttribute('aria-expanded',open)
+  wrapper.inert=open
+  if(open)menu.querySelector('a').focus()
+  else openMenu.focus({preventScroll:true})
 }
-menu.onclick=()=>setMenu(!nav.classList.contains('open'))
-document.addEventListener('click',e=>{
-  if(!menu.contains(e.target))setMenu(false)
+openMenu.addEventListener('click',e=>{e.preventDefault(); toggleMenu(true)})
+menu.addEventListener('click',e=>{
+  if(e.target.closest('.close'))e.preventDefault()
+  if(e.target===menu || e.target.closest('a'))toggleMenu(false)
 })
 document.addEventListener('keydown',e=>{
-  if(e.key==='Escape'){setMenu(false)}
+  if(!document.body.classList.contains('is-menu-visible'))return
+  if(e.key==='Escape')toggleMenu(false)
+  if(e.key==='Tab'){
+    const links=menu.querySelectorAll('a'), first=links[0],last=links[links.length-1]
+    if(document.activeElement===(e.shiftKey?first:last)){
+      e.preventDefault()
+      ;(e.shiftKey?last:first).focus()
+    }
+  }
 })
+window.addEventListener('pageshow',()=>{if(wrapper.inert)toggleMenu(false)})
+const hero=document.querySelector('#banner.major')
+if(hero){
+  const jump=hero.querySelector(".scrolly")
+  jump.addEventListener("click",event=>{
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches)return
+    event.preventDefault()
+    document.querySelector("#one").scrollIntoView({behavior:"smooth"})
+  })
+  const header=document.querySelector('#header')
+  function headerState(){
+    const top=hero.getBoundingClientRect().bottom>header.offsetHeight+10
+    header.classList.toggle('alt',top)
+    header.classList.toggle('reveal',!top)
+  }
+  headerState()
+  window.addEventListener('scroll',headerState,{passive:true})
+  window.addEventListener('resize',headerState)
+}
+
+let active
+for(const button of document.querySelectorAll('button[data-video]')){
+  button.onclick=()=>{
+    if(active)active.frame.replaceWith(active.button)
+    const frame=document.createElement('iframe')
+    frame.title=button.dataset.title
+    frame.allow='autoplay; encrypted-media; picture-in-picture'
+    frame.allowFullscreen=true
+    frame.referrerPolicy='strict-origin-when-cross-origin'
+    frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1&playsinline=1&rel=0'
+    button.replaceWith(frame)
+    active={button,frame}
+    frame.focus({preventScroll:true})
+  }
+}
+const pad=n=>String(n).padStart(2,'0')
 function swipe(element,move){
   let start
   element.addEventListener('touchstart',e=>start=e.touches[0],{passive:true})
@@ -19,29 +67,6 @@ function swipe(element,move){
     const finger=e.changedTouches[0], dx=finger.clientX-start.clientX
     if(Math.abs(dx)>55 && Math.abs(dx)>1.6*Math.abs(finger.clientY-start.clientY))move(dx<0?1:-1)
   },{passive:true})
-}
-const dialog=$('.player')
-for(const link of document.querySelectorAll('[data-video]')){
-  link.onclick=e=>{
-    if(!dialog.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return
-    e.preventDefault()
-    const frame=document.createElement('iframe')
-    frame.title=link.dataset.title
-    frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
-    frame.allowFullscreen=true
-    frame.referrerPolicy='strict-origin-when-cross-origin'
-    frame.src='https://www.youtube-nocookie.com/embed/'+link.dataset.video+'?autoplay=1&playsinline=1&rel=0'
-    $('.player strong').textContent=frame.title
-    $('.player>a').href=link.href
-    $('.screen').replaceChildren(frame)
-    dialog.showModal()
-  }
-}
-$('.player [data-dismiss]').onclick=()=>dialog.close()
-dialog.onclose=()=>$('.screen').replaceChildren()
-dialog.onclick=e=>{
-  const r=dialog.getBoundingClientRect()
-  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()
 }
 for(const reader of document.querySelectorAll('.reader')){
   let page=1

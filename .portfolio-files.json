@@ -58,7 +58,10 @@
   "en/inspirations/index.html",
   "en/tags/index.html",
   "en/tags/index.xml",
-  "favicon.svg",
+  "forty/fontawesome-webfont.woff2",
+  "forty/source-300.woff2",
+  "forty/source-600.woff2",
+  "forty/source-sans-license.txt",
   "fr/about/index.html",
   "fr/blogs/beast/index.html",
   "fr/blogs/bird/index.html",
@@ -90,6 +93,7 @@
   "index.xml",
   "inspirations/index.html",
   "inspirations/index.xml",
+  "media/banner.webp",
   "media/bird01.webp",
   "media/bird02.webp",
   "media/bird03.webp",
@@ -167,5 +171,7 @@
   "robots.txt",
   "sitemap.xml",
   "tags/index.html",
-  "tags/index.xml"
+  "tags/index.xml",
+  "version.json",
+  "yi.svg"
 ]
