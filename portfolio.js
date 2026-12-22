@@ -47,13 +47,23 @@ if(hero){
 let active
 for(const button of document.querySelectorAll('button[data-video]')){
   button.onclick=()=>{
-    if(active)active.frame.replaceWith(active.button)
-    const frame=document.createElement('iframe')
+    if(active){
+      if(active.frame instanceof HTMLVideoElement)active.frame.pause()
+      active.frame.replaceWith(active.button)
+    }
+    const direct=button.dataset.kind==='video'
+    const frame=document.createElement(direct?'video':'iframe')
     frame.title=button.dataset.title
-    frame.allow='autoplay; encrypted-media; picture-in-picture'
-    frame.allowFullscreen=true
-    frame.referrerPolicy='strict-origin-when-cross-origin'
-    frame.src='https://www.youtube-nocookie.com/embed/'+button.dataset.video+'?autoplay=1&playsinline=1&rel=0'
+    if(direct){
+      frame.controls=true
+      frame.playsInline=true
+      frame.autoplay=true
+    }else{
+      frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+      frame.allowFullscreen=true
+      frame.referrerPolicy='strict-origin-when-cross-origin'
+    }
+    frame.src=button.dataset.video
     button.replaceWith(frame)
     active={button,frame}
     frame.focus({preventScroll:true})
