@@ -4081,9 +4081,7 @@ body.is-menu-visible{overflow:hidden}
 #footer .copyright{color:#bbc0d9;margin-bottom:0}
 #footer .icons{margin-bottom:1em;display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.25em}
 #footer .icons li{padding:0}
-#footer .icons a{display:inline-flex;align-items:center;gap:.65em}
-#footer .fa-envelope span{font-size:.9em;letter-spacing:.01em;user-select:all}
-#footer .fa-envelope:hover span{text-decoration:underline;text-underline-offset:.25em}
+#footer .icons a{display:inline-flex;align-items:center}
 #email-options:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.25em;margin:-.4em 0 1.4em;font-size:.92em}
 #email-options span{user-select:all;overflow-wrap:anywhere}
 #email-options button{font:inherit;letter-spacing:inherit;text-transform:none;height:auto;line-height:1.6;box-shadow:none;border-bottom:1px dotted;padding:0;white-space:normal}
