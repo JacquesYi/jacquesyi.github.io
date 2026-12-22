@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jacquesyi.github.io/sitemap.xml
